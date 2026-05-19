@@ -1,0 +1,94 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+scan_timeout = 20
+command_timeout = 1500
+
+format = "$os$directory$git_branch$git_status$character"
+right_format = "$nodejs$python$golang$rust$bun$docker_context$cmd_duration"
+
+[os]
+disabled = false
+format = "$symbol"
+
+[os.symbols]
+Windows = "[󰍲 ](bold #00adef)"
+Macos   = "[󰀵 ](bold #a2aaad)"
+Linux   = "[󰌽 ](bold #f4bb1e)"
+Ubuntu  = "[󰕈 ](bold #e95420)"
+Debian  = "[󰣚 ](bold #d70a53)"
+Arch    = "[󰣇 ](bold #1793d1)"
+Fedora  = "[󰣛 ](bold #3c6eb4)"
+Mint    = "[󰣭 ](bold #87cf3e)"
+Manjaro = "[ ](bold #35bf5c)"
+NixOS   = "[󱄅 ](bold #5277c3)"
+Alpine  = "[ ](bold #0d597f)"
+Android = "[ ](bold #a4c639)"
+
+[directory]
+style = "bold #7aa2f7"
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+format = "[$path]($style)"
+read_only = " "
+read_only_style = "bold #f7768e"
+
+[git_branch]
+symbol = "  "
+style = "bold #565f89"
+format = "[$symbol$branch]($style)"
+
+[git_status]
+style = "bold #e0af68"
+format = "[$all_status$ahead_behind]($style) "
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "\\$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+[nodejs]
+symbol = "  "
+style = "bold #9ece6a"
+format = "[$symbol($version)]($style)"
+
+[python]
+symbol = "  "
+style = "bold #2ac3de"
+format = "[$symbol($version)]($style)"
+
+[golang]
+symbol = "  "
+style = "bold #0db9d7"
+format = "[$symbol($version)]($style)"
+
+[rust]
+symbol = "  "
+style = "bold #ff9e64"
+format = "[$symbol($version)]($style)"
+
+[bun]
+symbol = "  "
+style = "bold #f7768e"
+format = "[$symbol($version)]($style)"
+
+[docker_context]
+symbol = "  "
+style = "bold #7db5ec"
+format = "[$symbol$context]($style)"
+
+[cmd_duration]
+min_time = 1500
+style = "bold #787c99"
+format = " [took $duration]($style)"
+
+[character]
+success_symbol = " [➜](bold #9ece6a) "
+error_symbol = " [➜](bold #f7768e) "
+vimcmd_symbol = " [❮](bold #bb9af3) "

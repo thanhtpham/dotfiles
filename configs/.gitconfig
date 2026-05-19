@@ -1,0 +1,49 @@
+# =============================================================================
+# .gitconfig — Git global configuration (managed by dotfiles)
+# =============================================================================
+
+[user]
+    # Uncomment and fill in your details:
+    # name = Your Name
+    # email = your.email@example.com
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = vim
+    autocrlf = input
+    pager = less -FRX
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+    default = current
+
+[fetch]
+    prune = true
+
+[diff]
+    colorMoved = default
+
+[merge]
+    conflictstyle = diff3
+
+[alias]
+    st = status
+    co = checkout
+    br = branch
+    ci = commit
+    lg = log --oneline --graph --decorate --all -20
+    last = log -1 HEAD
+    unstage = reset HEAD --
+    amend = commit --amend --no-edit
+
+[color]
+    ui = auto
+
+# Local overrides (machine-specific, not tracked by git)
+[include]
+    path = ~/.gitconfig.local
