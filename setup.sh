@@ -113,6 +113,34 @@ mkdir -p "$HOME/.config"
 create_symlink "${DOTFILES_DIR}/configs/starship.toml" "$HOME/.config/starship.toml"
 
 # ---------------------------------------------------------------------------
+# Git identity setup
+# ---------------------------------------------------------------------------
+step "Configuring Git identity"
+
+current_name="$(git config --global user.name 2>/dev/null || true)"
+current_email="$(git config --global user.email 2>/dev/null || true)"
+
+if [ -z "$current_name" ] || [ -z "$current_email" ]; then
+    info "Git identity not configured yet."
+
+    if [ -z "$current_name" ]; then
+        printf "${CYAN}  Enter your Git name: ${NC}"
+        read -r git_name
+        git config --global user.name "$git_name"
+    fi
+
+    if [ -z "$current_email" ]; then
+        printf "${CYAN}  Enter your Git email: ${NC}"
+        read -r git_email
+        git config --global user.email "$git_email"
+    fi
+
+    success "Git identity configured: $(git config --global user.name) <$(git config --global user.email)>"
+else
+    success "Git identity already set: ${current_name} <${current_email}>"
+fi
+
+# ---------------------------------------------------------------------------
 # Set Zsh as default shell
 # ---------------------------------------------------------------------------
 step "Setting Zsh as default shell"
@@ -143,3 +171,4 @@ echo -e "${BOLD}${GREEN}╚═════════════════�
 echo ""
 info "Restart your terminal or run: ${BOLD}exec zsh${NC}"
 info "Dotfiles location: ${BOLD}${DOTFILES_DIR}${NC}"
+

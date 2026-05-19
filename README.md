@@ -5,7 +5,7 @@ Personal dotfiles and system setup automation for **Linux**, **WSL**, and **macO
 One command to set up a new machine:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/thanhtpham/dotfiles/main/bootstrap.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/thanhtpham/dotfiles/master/bootstrap.sh)"
 ```
 
 ## What Gets Installed
@@ -44,7 +44,7 @@ All configs are **symlinked** — `git pull` automatically updates them.
 
 ```bash
 # From remote (new machine)
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/thanhtpham/dotfiles/main/bootstrap.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/thanhtpham/dotfiles/master/bootstrap.sh)"
 
 # From local clone
 make install

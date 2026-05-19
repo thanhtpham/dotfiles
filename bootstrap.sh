@@ -3,7 +3,7 @@
 # bootstrap.sh — One-line entry point for dotfiles setup
 #
 # Usage:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/<user>/dotfiles/main/bootstrap.sh)"
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/<user>/dotfiles/master/bootstrap.sh)"
 # =============================================================================
 
 set -euo pipefail
