@@ -1,0 +1,18 @@
+# Local overrides (machine-specific, not tracked)
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Secrets — never commit these
+.ssh/
+.gnupg/
+.env
