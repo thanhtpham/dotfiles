@@ -51,9 +51,12 @@ _install_docker_linux() {
     sudo chmod a+r /etc/apt/keyrings/docker.asc
 
     # Add Docker repository
+    local codename
+    codename="$(grep -oP '^UBUNTU_CODENAME=\K.*' /etc/os-release 2>/dev/null \
+             || grep -oP '^VERSION_CODENAME=\K.*' /etc/os-release 2>/dev/null)"
     echo \
         "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-        $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+        ${codename} stable" | \
         sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
     # Install Docker packages

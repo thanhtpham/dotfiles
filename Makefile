@@ -1,10 +1,14 @@
-.PHONY: install update link unlink lint help
+.PHONY: install install-all update link unlink lint help
 
 DOTFILES_DIR := $(shell pwd)
 
-## install : Run full dotfiles setup
+## install : Interactive dotfiles setup (select modules)
 install:
 	@bash setup.sh
+
+## install-all : Install everything without prompts
+install-all:
+	@bash setup.sh --yes
 
 ## update : Pull latest changes and re-link configs
 update:

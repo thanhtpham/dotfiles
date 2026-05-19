@@ -22,6 +22,7 @@ success() { echo -e "${GREEN}[OK]${NC}      $*"; }
 warn()    { echo -e "${YELLOW}[WARN]${NC}    $*"; }
 error()   { echo -e "${RED}[ERROR]${NC}   $*"; }
 step()    { echo -e "\n${PURPLE}${BOLD}▶ $*${NC}"; }
+prompt()  { printf '%b%s%b ' "${CYAN}" "$*" "${NC}"; }
 
 # -----------------------------------------------------------------------------
 # OS Detection
@@ -98,7 +99,8 @@ create_symlink() {
         rm -f "$dest"
     elif [ -f "$dest" ]; then
         # Existing file — backup it
-        local backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
+        local backup
+        backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
         warn "Backing up existing ${dest} → ${backup}"
         mv "$dest" "$backup"
     fi
@@ -115,7 +117,7 @@ get_dotfiles_dir() {
     local script_dir
     script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     # Go up one level from scripts/ to get the dotfiles root
-    echo "$(cd "${script_dir}/.." && pwd)"
+    cd "${script_dir}/.." && pwd
 }
 
 DOTFILES_DIR="$(get_dotfiles_dir)"
