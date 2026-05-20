@@ -97,8 +97,8 @@ create_symlink() {
     if [ -L "$dest" ]; then
         # Already a symlink — update it
         rm -f "$dest"
-    elif [ -f "$dest" ]; then
-        # Existing file — backup it
+    elif [ -e "$dest" ]; then
+        # Existing file or directory — back it up first
         local backup
         backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
         warn "Backing up existing ${dest} → ${backup}"
