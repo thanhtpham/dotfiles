@@ -45,7 +45,7 @@ fi
 if [ -d "$DOTFILES_DIR" ]; then
     info "Dotfiles directory already exists at ${DOTFILES_DIR}"
     info "Pulling latest changes..."
-    git -C "$DOTFILES_DIR" pull --rebase || true
+    git -C "$DOTFILES_DIR" pull --rebase --autostash
 else
     info "Cloning dotfiles into ${DOTFILES_DIR}..."
     git clone "$DOTFILES_REPO" "$DOTFILES_DIR"

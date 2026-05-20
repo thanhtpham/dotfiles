@@ -12,7 +12,7 @@ install-all:
 
 ## update : Pull latest changes and re-link configs
 update:
-	@git pull --rebase
+	@git pull --rebase --autostash
 	@bash setup.sh
 
 ## link : Only symlink config files (no installs)
