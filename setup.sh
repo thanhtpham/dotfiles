@@ -32,15 +32,54 @@ declare -A MODULE_DESC=(
     [ssh]="OpenSSH server & SSH key generation"
 )
 
+is_valid_module() {
+    local module="$1"
+
+    for known_module in "${ALL_MODULES[@]}"; do
+        if [[ "$known_module" == "$module" ]]; then
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+list_modules() {
+    echo "Available modules:"
+    for module in "${ALL_MODULES[@]}"; do
+        echo "  - ${module}: ${MODULE_DESC[$module]}"
+    done
+}
+
+validate_module_list() {
+    local label="$1"
+    shift
+
+    local module
+    for module in "$@"; do
+        if ! is_valid_module "$module"; then
+            error "Unknown module in ${label}: ${module}"
+            list_modules
+            exit 1
+        fi
+    done
+}
+
 # -----------------------------------------------------------------------------
 # Interactive module selector (TUI)
 # -----------------------------------------------------------------------------
 interactive_select() {
+    local default_docker_selected="${1:-1}"
+
     # All modules selected by default
     declare -A selected
     for mod in "${ALL_MODULES[@]}"; do
         selected[$mod]=1
     done
+
+    if [[ "$default_docker_selected" -eq 0 ]]; then
+        selected[docker]=0
+    fi
 
     local cursor=0
     local total=${#ALL_MODULES[@]}
@@ -151,6 +190,7 @@ interactive_select() {
 SELECTED_MODULES=()
 SKIP_LIST=()
 MODE="interactive"
+SHOW_LIST=0
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -174,6 +214,10 @@ while [[ $# -gt 0 ]]; do
                 shift
             done
             ;;
+        --list)
+            SHOW_LIST=1
+            shift
+            ;;
         --help|-h)
             echo "Usage: bash setup.sh [OPTIONS]"
             echo ""
@@ -182,9 +226,10 @@ while [[ $# -gt 0 ]]; do
             echo "  --yes, -y              Install all modules without prompts"
             echo "  --skip <modules...>    Skip specific modules"
             echo "  --only <modules...>    Only run specific modules"
+            echo "  --list                 Show available modules"
             echo "  --help, -h             Show this help message"
             echo ""
-            echo "Available modules: ${ALL_MODULES[*]}"
+            list_modules
             exit 0
             ;;
         *)
@@ -203,10 +248,22 @@ echo -e "${BOLD}${PURPLE}╚═════════════════�
 
 detect_os
 
+if [[ "$SHOW_LIST" -eq 1 ]]; then
+    list_modules
+    exit 0
+fi
+
+validate_module_list "--only" "${SELECTED_MODULES[@]}"
+validate_module_list "--skip" "${SKIP_LIST[@]}"
+
 # Build final module list based on mode
 case "$MODE" in
     interactive)
-        interactive_select
+        if [[ "$OS_TYPE" == "wsl" ]]; then
+            interactive_select 0
+        else
+            interactive_select
+        fi
         ;;
     all)
         SELECTED_MODULES=("${ALL_MODULES[@]}")
@@ -222,6 +279,11 @@ case "$MODE" in
         done
         ;;
     only)
+        if [[ ${#SELECTED_MODULES[@]} -eq 0 ]]; then
+            error "--only requires at least one module"
+            list_modules
+            exit 1
+        fi
         # SELECTED_MODULES is already set from --only parsing
         ;;
 esac
@@ -292,11 +354,18 @@ step "Setting Zsh as default shell"
 ZSH_PATH="$(command -v zsh || true)"
 if [ -n "$ZSH_PATH" ]; then
     if [ "$SHELL" != "$ZSH_PATH" ]; then
-        # Ensure zsh is in /etc/shells
-        if ! grep -qF "$ZSH_PATH" /etc/shells 2>/dev/null; then
-            echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
-        fi
-        chsh -s "$ZSH_PATH" || warn "Could not change default shell. Run manually: chsh -s ${ZSH_PATH}"
+        case "$OS_TYPE" in
+            macos)
+                chsh -s "$ZSH_PATH" || warn "Could not change default shell. Run manually: chsh -s ${ZSH_PATH}"
+                ;;
+            *)
+                # Ensure zsh is in /etc/shells
+                if ! grep -qF "$ZSH_PATH" /etc/shells 2>/dev/null; then
+                    echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
+                fi
+                chsh -s "$ZSH_PATH" || warn "Could not change default shell. Run manually: chsh -s ${ZSH_PATH}"
+                ;;
+        esac
         success "Default shell changed to Zsh"
     else
         success "Zsh is already the default shell"

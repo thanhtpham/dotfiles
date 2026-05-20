@@ -1,4 +1,4 @@
-.PHONY: install install-all update link unlink lint help
+.PHONY: install install-all update link relink unlink lint help
 
 DOTFILES_DIR := $(shell pwd)
 
@@ -10,10 +10,10 @@ install:
 install-all:
 	@bash setup.sh --yes
 
-## update : Pull latest changes and re-link configs
+## update : Pull latest changes and re-run setup non-interactively
 update:
 	@git pull --rebase --autostash
-	@bash setup.sh
+	@bash setup.sh --yes
 
 ## link : Only symlink config files (no installs)
 link:
@@ -25,12 +25,20 @@ link:
 		create_symlink "$(DOTFILES_DIR)/configs/starship.toml" "$$HOME/.config/starship.toml" && \
 		success "All configs linked!"'
 
+## relink : Alias for link
+relink: link
+
 ## unlink : Remove config symlinks
 unlink:
-	@rm -f "$(HOME)/.zshrc" && echo "Removed ~/.zshrc"
-	@rm -f "$(HOME)/.gitconfig" && echo "Removed ~/.gitconfig"
-	@rm -f "$(HOME)/.config/starship.toml" && echo "Removed ~/.config/starship.toml"
-	@echo "Done. Symlinks removed."
+	@bash -c '\
+		for path in "$$HOME/.zshrc" "$$HOME/.gitconfig" "$$HOME/.config/starship.toml"; do \
+			if [ -L "$$path" ]; then \
+				rm -f "$$path" && echo "Removed $$path"; \
+			else \
+				echo "Skipping $$path (not a symlink)"; \
+			fi; \
+		done; \
+		echo "Done. Symlinks removed."'
 
 ## lint : Run shellcheck on all scripts
 lint:
