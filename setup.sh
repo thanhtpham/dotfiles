@@ -91,11 +91,11 @@ interactive_select() {
             $'\x1b')
                 read -rsn2 -t 0.1 key2 || true
                 case "$key2" in
-                    '[A') # Up
-                        ((cursor > 0)) && ((cursor--))
+                    '[A'|'OA') # Up
+                        ((cursor > 0)) && cursor=$((cursor - 1))
                         ;;
-                    '[B') # Down
-                        ((cursor < total - 1)) && ((cursor++))
+                    '[B'|'OB') # Down
+                        ((cursor < total - 1)) && cursor=$((cursor + 1))
                         ;;
                 esac
                 ;;
@@ -118,10 +118,10 @@ interactive_select() {
                 done
                 ;;
             'j') # vim-style down
-                ((cursor < total - 1)) && ((cursor++))
+                ((cursor < total - 1)) && cursor=$((cursor + 1))
                 ;;
             'k') # vim-style up
-                ((cursor > 0)) && ((cursor--))
+                ((cursor > 0)) && cursor=$((cursor - 1))
                 ;;
             '') # Enter — confirm
                 break
