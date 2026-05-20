@@ -313,5 +313,6 @@ echo -e "${BOLD}${GREEN}╔═════════════════�
 echo -e "${BOLD}${GREEN}║       ✅ Setup Complete!             ║${NC}"
 echo -e "${BOLD}${GREEN}╚══════════════════════════════════════╝${NC}"
 echo ""
-info "Restart your terminal or run: ${BOLD}exec zsh${NC}"
 info "Dotfiles location: ${BOLD}${DOTFILES_DIR}${NC}"
+
+restart_terminal

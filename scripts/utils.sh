@@ -122,3 +122,23 @@ get_dotfiles_dir() {
 
 DOTFILES_DIR="$(get_dotfiles_dir)"
 export DOTFILES_DIR
+
+
+# -----------------------------------------------------------------------------
+# Terminal Functions
+# -----------------------------------------------------------------------------
+restart_terminal() {
+    prompt "Restart your terminal now? [Y/n]"
+    read -r restart_shell
+
+    case "${restart_shell:-Y}" in
+        [Nn]*)
+            info "You can restart later with: ${BOLD}exec zsh${NC}"
+            return 0
+            ;;
+        *)
+            info "Restarting your shell now..."
+            exec zsh
+            ;;
+    esac
+}
