@@ -41,21 +41,40 @@ install_docker() {
 _install_docker_linux() {
     info "Installing Docker Engine via official repository..."
 
+    local distro
+    local codename
+
+    distro="$(awk -F= '/^ID=/{gsub(/"/, "", $2); print $2; exit}' /etc/os-release)"
+    case "$distro" in
+        ubuntu|debian)
+            ;;
+        *)
+            warn "Unsupported Linux distro for Docker repo: ${distro:-unknown}"
+            return 1
+            ;;
+    esac
+
+    codename="$(awk -F= '
+        /^VERSION_CODENAME=/{gsub(/"/, "", $2); print $2; exit}
+        /^UBUNTU_CODENAME=/{gsub(/"/, "", $2); print $2; exit}
+    ' /etc/os-release)"
+    if [ -z "$codename" ]; then
+        warn "Could not determine distribution codename for Docker repository"
+        return 1
+    fi
+
     # Install prerequisites
     sudo apt-get update -y
     sudo apt-get install -y ca-certificates curl
 
     # Add Docker's GPG key
     sudo install -m 0755 -d /etc/apt/keyrings
-    sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+    sudo curl -fsSL "https://download.docker.com/linux/${distro}/gpg" -o /etc/apt/keyrings/docker.asc
     sudo chmod a+r /etc/apt/keyrings/docker.asc
 
     # Add Docker repository
-    local codename
-    codename="$(grep -oP '^UBUNTU_CODENAME=\K.*' /etc/os-release 2>/dev/null \
-             || grep -oP '^VERSION_CODENAME=\K.*' /etc/os-release 2>/dev/null)"
     echo \
-        "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+        "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/${distro} \
         ${codename} stable" | \
         sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
