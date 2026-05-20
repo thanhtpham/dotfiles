@@ -198,7 +198,7 @@ done
 # Main
 # =============================================================================
 echo -e "\n${BOLD}${PURPLE}╔══════════════════════════════════════╗${NC}"
-echo -e "${BOLD}${PURPLE}║       🛠  Dotfiles Setup             ║${NC}"
+echo -e "${BOLD}${PURPLE}║       🛠  Dotfiles Setup              ║${NC}"
 echo -e "${BOLD}${PURPLE}╚══════════════════════════════════════╝${NC}\n"
 
 detect_os
@@ -310,7 +310,7 @@ fi
 # ---------------------------------------------------------------------------
 echo ""
 echo -e "${BOLD}${GREEN}╔══════════════════════════════════════╗${NC}"
-echo -e "${BOLD}${GREEN}║       ✅ Setup Complete!              ║${NC}"
+echo -e "${BOLD}${GREEN}║       ✅ Setup Complete!             ║${NC}"
 echo -e "${BOLD}${GREEN}╚══════════════════════════════════════╝${NC}"
 echo ""
 info "Restart your terminal or run: ${BOLD}exec zsh${NC}"
