@@ -1,4 +1,4 @@
-.PHONY: install install-all update link relink unlink lint help
+.PHONY: install install-all update link relink unlink lint help zed-link zed-unlink zed-collect status pull push sync test-config
 
 DOTFILES_DIR := $(shell pwd)
 
@@ -6,7 +6,7 @@ DOTFILES_DIR := $(shell pwd)
 install:
 	@bash setup.sh
 
-## install-all : Install everything without prompts
+## install-all : Install standard modules without prompts
 install-all:
 	@bash setup.sh --yes
 
@@ -40,9 +40,32 @@ unlink:
 		done; \
 		echo "Done. Symlinks removed."'
 
+## zed-link : Set up Zed or apply reviewed checkout changes
+zed-link:
+	@bash scripts/config.sh link
+
+## zed-unlink : Stop managing Zed and leave the current files in place
+zed-unlink:
+	@bash scripts/config.sh unlink
+
+## zed-collect : Copy local Zed edits to the checkout for review
+zed-collect:
+	@bash scripts/config.sh collect
+
+## status : Show Zed changes and local/upstream Git status
+## pull : Fast-forward from upstream and apply shared Zed configuration
+## push : Publish reviewed, committed Zed changes
+## sync : Apply a fast-forward or publish committed Zed changes
+status pull push sync:
+	@bash scripts/config.sh $@
+
+## test-config : Test Zed sync in disposable Git checkouts
+test-config:
+	@bash tests/config-sync.sh
+
 ## lint : Run shellcheck on all scripts
 lint:
-	@shellcheck bootstrap.sh setup.sh install/*.sh scripts/*.sh
+	@shellcheck bootstrap.sh setup.sh install/*.sh scripts/*.sh tests/*.sh
 
 ## help : Show available commands
 help:

@@ -1,0 +1,244 @@
+
+{
+  // Appearance
+  "theme": {
+    "mode": "system",
+    "light": "One Dark Pro",
+    "dark": "One Dark Pro"
+  },
+  "icon_theme": "Material Icon Theme",
+  "ui_font_size": 16,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 16,
+  "buffer_font_features": {
+    "calt": true
+  },
+  "buffer_line_height": {
+    "custom": 2.0
+  },
+
+  // Editor
+  "base_keymap": "VSCode",
+  "tab_size": 2,
+  "hard_tabs": false,
+  "autosave": "on_focus_change",
+  "snippet_sort_order": "top",
+  "hover_popover_enabled": true,
+  "enable_language_server": true,
+
+  // Noise Reduction
+  "selection_highlight": false,
+  "current_line_highlight": "none",
+  "colorize_brackets": false,
+  "code_lens": "off",
+  "minimap": {
+    "show": "never"
+  },
+  "scrollbar": {
+    "show": "auto",
+    "cursors": false,
+    "search_results": true,
+    "selected_text": false,
+    "selected_symbol": false,
+    "diagnostics": "none",
+    "git_diff": false
+  },
+  "sticky_scroll": {
+    "enabled": false
+  },
+
+  // Editor Toolbar
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": true,
+    "code_actions": false
+  },
+
+  // Window & Layout
+  "cli_default_open_behavior": "new_window",
+  "bottom_dock_layout": "contained",
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "show_branch_status_icon": true
+  },
+  "status_bar": {
+    "show_active_file": true,
+    "line_endings_button": true
+  },
+
+  // Editor Tabs & Navigation
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": true,
+    "show_pinned_tabs_in_separate_row": false
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": false,
+    "show_diagnostics": "off",
+    "close_position": "right",
+    "show_close_button": "hover"
+  },
+  "preview_tabs": {
+    "enable_preview_from_file_finder": false
+  },
+
+  // Project Explorer
+  "project_panel": {
+    "dock": "left",
+    "default_width": 260,
+    "hide_root": true,
+    "file_icons": true,
+    "folder_indicator": "both",
+    "entry_spacing": "comfortable",
+    "git_status": false,
+    "git_status_indicator": false,
+    "diagnostic_badges": false,
+    "show_diagnostics": "off",
+    "auto_reveal_entries": true,
+    "auto_fold_dirs": true,
+    "title_tooltip_delay": "default"
+  },
+  "outline_panel": {
+    "dock": "left",
+    "git_status": false
+  },
+  "collaboration_panel": {
+    "dock": "left",
+    "button": false
+  },
+
+  // Search
+  "search": {
+    "include_ignored": true
+  },
+
+  // Git
+  "git": {
+    "date_format": "locale",
+    "git_gutter": "tracked_files",
+    "inline_blame": {
+      "enabled": false
+    },
+    "auto_fetch": {
+      "enabled": true,
+      "interval_secs": 180
+    }
+  },
+  "git_panel": {
+    "dock": "left",
+    "button": true,
+    "show_count_badge": false,
+    "diff_stats": true,
+    "folder_indicator": "both",
+    "file_icons": false,
+    "tree_view": true,
+    "collapse_untracked_diff": false,
+    "date_style": "relative",
+    "fallback_branch_name": "master",
+    "status_style": "icon"
+  },
+
+  // Terminal
+  "terminal": {
+    "dock": "bottom",
+    "font_family": "JetBrains Mono",
+    "font_size": 15,
+    "max_scroll_history_lines": 20000,
+    "show_count_badge": false,
+    "toolbar": {
+      "breadcrumbs": false
+    }
+  },
+
+  // Formatting
+  "formatter": "auto",
+  "format_on_save": "off",
+  "prettier": {
+    "allowed": true
+  },
+
+  // Language-specific Settings
+  "languages": {
+    "JavaScript": {
+      "formatter": "language_server",
+      "inlay_hints": {
+        "enabled": true,
+        "show_parameter_hints": true,
+        "show_type_hints": false,
+        "show_value_hints": false,
+        "show_other_hints": false
+      }
+    },
+    "TypeScript": {
+      "formatter": "language_server"
+    },
+    "TSX": {
+      "formatter": "auto"
+    },
+    "JSON": {
+      "formatter": "language_server"
+    },
+    "JSONC": {
+      "formatter": "auto"
+    },
+    "Rust": {
+      "formatter": "language_server"
+    }
+  },
+
+  // Language Servers
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "javascript": {
+          "inlayHints": {
+            "parameterNames": {
+              "enabled": "all"
+            }
+          }
+        }
+      }
+    }
+  },
+
+  // AI & Agentic Coding
+  "show_edit_predictions": true,
+  "agent": {
+    "dock": "right",
+    "default_model": {
+      "provider": "copilot_chat",
+      "model": "gpt-4.1",
+      "enable_thinking": false
+    },
+    "threads_sidebar": {
+      "auto_open": false,
+      "position": "right"
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "agent_servers": {
+    "github-copilot-cli": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "type": "registry"
+    }
+  },
+
+  // Extension Management
+  "auto_install_extensions": {
+    "one-dark-pro": true,
+    "material-icon-theme": true,
+    "html": true,
+    "toml": true,
+    "dockerfile": true,
+    "sql": true,
+    "git-firefly": true,
+    "powershell": true
+  },
+  "suggest_extensions": true
+}

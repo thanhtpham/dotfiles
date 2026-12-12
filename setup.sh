@@ -18,11 +18,13 @@ source "${SCRIPT_DIR}/install/zsh.sh"
 source "${SCRIPT_DIR}/install/docker.sh"
 source "${SCRIPT_DIR}/install/nvm.sh"
 source "${SCRIPT_DIR}/install/ssh.sh"
+source "${SCRIPT_DIR}/install/zed.sh"
 
 # -----------------------------------------------------------------------------
 # Available modules (name:description)
 # -----------------------------------------------------------------------------
 ALL_MODULES=(packages zsh docker nvm ssh)
+AVAILABLE_MODULES=("${ALL_MODULES[@]}" zed)
 
 declare -A MODULE_DESC=(
     [packages]="Core packages (curl, wget, git, build-essential)"
@@ -30,12 +32,13 @@ declare -A MODULE_DESC=(
     [docker]="Docker Engine & Docker Compose"
     [nvm]="NVM & Node.js LTS"
     [ssh]="OpenSSH server & SSH key generation"
+    [zed]="Zed user configuration (opt-in)"
 )
 
 is_valid_module() {
     local module="$1"
 
-    for known_module in "${ALL_MODULES[@]}"; do
+    for known_module in "${AVAILABLE_MODULES[@]}"; do
         if [[ "$known_module" == "$module" ]]; then
             return 0
         fi
@@ -46,7 +49,7 @@ is_valid_module() {
 
 list_modules() {
     echo "Available modules:"
-    for module in "${ALL_MODULES[@]}"; do
+    for module in "${AVAILABLE_MODULES[@]}"; do
         echo "  - ${module}: ${MODULE_DESC[$module]}"
     done
 }
@@ -71,18 +74,19 @@ validate_module_list() {
 interactive_select() {
     local default_docker_selected="${1:-1}"
 
-    # All modules selected by default
+    # Zed is opt-in.
     declare -A selected
-    for mod in "${ALL_MODULES[@]}"; do
+    for mod in "${AVAILABLE_MODULES[@]}"; do
         selected[$mod]=1
     done
+    selected[zed]=0
 
     if [[ "$default_docker_selected" -eq 0 ]]; then
         selected[docker]=0
     fi
 
     local cursor=0
-    local total=${#ALL_MODULES[@]}
+    local total=${#AVAILABLE_MODULES[@]}
 
     # Hide cursor
     tput civis 2>/dev/null || true
@@ -103,8 +107,8 @@ interactive_select() {
         echo -e "  \033[2m(↑/↓ navigate, SPACE toggle, ENTER confirm, A select all, N deselect all)${NC}"
         echo ""
 
-        for i in "${!ALL_MODULES[@]}"; do
-            local mod="${ALL_MODULES[$i]}"
+        for i in "${!AVAILABLE_MODULES[@]}"; do
+            local mod="${AVAILABLE_MODULES[$i]}"
             local checkbox
             local desc="${MODULE_DESC[$mod]}"
 
@@ -139,7 +143,7 @@ interactive_select() {
                 esac
                 ;;
             ' ') # Space — toggle selection
-                local mod="${ALL_MODULES[$cursor]}"
+                local mod="${AVAILABLE_MODULES[$cursor]}"
                 if [[ "${selected[$mod]}" -eq 1 ]]; then
                     selected[$mod]=0
                 else
@@ -147,12 +151,12 @@ interactive_select() {
                 fi
                 ;;
             'a'|'A') # Select all
-                for mod in "${ALL_MODULES[@]}"; do
+                for mod in "${AVAILABLE_MODULES[@]}"; do
                     selected[$mod]=1
                 done
                 ;;
             'n'|'N') # Deselect all
-                for mod in "${ALL_MODULES[@]}"; do
+                for mod in "${AVAILABLE_MODULES[@]}"; do
                     selected[$mod]=0
                 done
                 ;;
@@ -170,7 +174,7 @@ interactive_select() {
 
     # Build SELECTED_MODULES from selection
     SELECTED_MODULES=()
-    for mod in "${ALL_MODULES[@]}"; do
+    for mod in "${AVAILABLE_MODULES[@]}"; do
         if [[ "${selected[$mod]}" -eq 1 ]]; then
             SELECTED_MODULES+=("$mod")
         fi
@@ -223,7 +227,7 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "Options:"
             echo "  (no args)              Interactive mode — select modules with TUI"
-            echo "  --yes, -y              Install all modules without prompts"
+            echo "  --yes, -y              Install standard modules without prompts"
             echo "  --skip <modules...>    Skip specific modules"
             echo "  --only <modules...>    Only run specific modules"
             echo "  --list                 Show available modules"
@@ -296,8 +300,14 @@ should_run() {
     return 1
 }
 
+# A configuration-only setup leaves shell, identity and packages alone.
+if [[ ${#SELECTED_MODULES[@]} -eq 1 && "${SELECTED_MODULES[0]}" == zed ]]; then
+    install_zed
+    exit 0
+fi
+
 # Run modules
-for module in "${ALL_MODULES[@]}"; do
+for module in "${AVAILABLE_MODULES[@]}"; do
     if should_run "$module"; then
         step "Installing: ${module}"
         install_"${module}"

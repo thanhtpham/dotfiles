@@ -16,3 +16,19 @@ Thumbs.db
 .ssh/
 .gnupg/
 .env
+
+# Zed shares four user files and individual snippet/theme JSON files.
+/configs/zed/*
+!/configs/zed/settings.json
+!/configs/zed/keymap.json
+!/configs/zed/tasks.json
+!/configs/zed/debug.json
+!/configs/zed/snippets/
+!/configs/zed/themes/
+/configs/zed/snippets/*
+/configs/zed/themes/*
+!/configs/zed/snippets/*.json
+!/configs/zed/themes/*.json
+/configs/zed/snippets/*/
+/configs/zed/themes/*/
+/configs/zed/*/*.local.json
